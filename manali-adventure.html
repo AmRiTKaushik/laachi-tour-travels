@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Manali Adventure — Laachi Tour & Travels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<style>
+:root{--gold:#b8934a;--gl:#d4aa6a;--gp:#f0e4cc;--w:#fff;--ow:#faf8f4;--cr:#f5f0e8;--dt:#1a1612;--mt:#4a3f35;--mu:#9a8f84;--bd:rgba(184,147,74,.18);--bs:rgba(184,147,74,.1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--w);color:var(--dt);font-family:"DM Sans",sans-serif;font-weight:300;overflow-x:hidden}
+body.locked{overflow:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--cr)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* CURSOR */
+.cur-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99990;will-change:transform;transform:translate3d(-200px,-200px,0)}
+.cur-ring{position:fixed;top:0;left:0;width:32px;height:32px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:99989;will-change:transform;transform:translate3d(-200px,-200px,0);opacity:.5}
+
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:99999;background:#0d0b08;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#intro.out{animation:iOut .85s cubic-bezier(.76,0,.24,1) forwards;pointer-events:none}
+@keyframes iOut{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+.intro-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#b8934a,#e8d5a3,#b8934a,transparent);animation:ibar 1.8s ease-in-out infinite;background-size:200% 100%}
+@keyframes ibar{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.isl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease}
+.isl-txt{font-family:"Cinzel",serif;font-size:clamp(2.8rem,8vw,8rem);font-weight:600;letter-spacing:.2em;color:#b8934a;line-height:1;opacity:0;text-shadow:0 0 80px rgba(184,147,74,.4);text-align:center}
+.isl-txt.go{animation:scIn .7s ease forwards}
+.i-enter{position:absolute;bottom:38px;font-family:"DM Sans",sans-serif;font-size:.62rem;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.28);opacity:0}
+.i-enter.go{animation:fuA .6s ease forwards}
+.i-prog{position:absolute;bottom:0;left:0;height:2px;background:#b8934a;width:0%;transition:width .1s linear}
+@keyframes fuA{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes scIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:18px 60px;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--bd)}
+.logo{font-family:"Cinzel",serif;font-size:1rem;letter-spacing:.15em;color:var(--gold);text-decoration:none}
+.logo span{color:var(--dt)}
+.back-btn{display:flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mt);text-decoration:none;transition:color .25s}
+.back-btn:hover{color:var(--gold)}
+.back-arrow{font-size:1rem}
+.nbk{background:var(--gold);color:#fff;border:none;font-family:"DM Sans",sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:10px 24px;text-decoration:none;transition:background .3s;cursor:pointer}
+.nbk:hover{background:var(--gl)}
+
+/* HERO */
+.tour-hero{position:relative;height:88vh;min-height:550px;display:flex;align-items:flex-end;overflow:hidden}
+.tour-hero-bg{position:absolute;inset:0;background-image:url("https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1800&auto=format&fit=crop&q=80");background-size:cover;background-position:center;transform:scale(1.05);will-change:transform}
+.tour-hero-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,5,.85) 0%,rgba(10,8,5,.25) 60%,transparent 100%)}
+.tour-hero-content{position:relative;z-index:2;padding:0 60px 60px;width:100%}
+.tour-badge{display:inline-block;background:var(--gold);color:#fff;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;padding:6px 16px;margin-bottom:16px}
+.tour-hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(2.8rem,6vw,5.5rem);font-weight:300;color:#fff;line-height:1.08;margin-bottom:10px}
+.tour-hero h1 em{font-style:italic;color:var(--gp)}
+.tour-tagline{font-size:1rem;color:rgba(255,255,255,.7);letter-spacing:.06em;margin-bottom:28px}
+.tour-meta{display:flex;gap:32px;flex-wrap:wrap}
+.tour-meta-item{display:flex;align-items:center;gap:8px;font-size:.8rem;color:rgba(255,255,255,.75)}
+.tour-meta-icon{color:var(--gold);font-size:.9rem}
+.tour-price-pill{background:var(--gold);color:#fff;font-family:"Cormorant Garamond",serif;font-size:1.4rem;padding:8px 24px;margin-left:auto;align-self:flex-start}
+.tour-price-pill small{font-family:"DM Sans",sans-serif;font-size:.6rem;display:block;opacity:.8;letter-spacing:.1em}
+
+/* CONTENT SECTIONS */
+.content-wrap{max-width:1100px;margin:0 auto;padding:0 60px}
+.sec{padding:80px 0}
+.sec-alt{background:var(--ow)}
+.sec-alt .content-wrap{padding:80px 60px}
+.lbl{display:block;font-size:.62rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.h2{font-family:"Cormorant Garamond",serif;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:300;line-height:1.15;color:var(--dt)}
+.h2 em{font-style:italic;color:var(--gold)}
+.divider{width:36px;height:1px;background:var(--gold);margin:16px 0 24px}
+.overview-text{font-size:.95rem;line-height:1.95;color:var(--mt);max-width:780px}
+
+/* HIGHLIGHTS */
+.highlights-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;margin-top:8px}
+.highlights-grid li{list-style:none;font-size:.88rem;line-height:1.7;color:var(--mt);display:flex;align-items:flex-start;gap:10px}
+.highlights-grid li::before{content:"✦";color:var(--gold);font-size:.7rem;margin-top:3px;flex-shrink:0}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.gal-item{overflow:hidden;aspect-ratio:1;}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;filter:brightness(.92)}
+.gal-item:hover img{transform:scale(1.06);filter:brightness(1)}
+
+/* ITINERARY */
+.itin-row{display:flex;gap:0;margin-bottom:0;padding:28px 0;border-bottom:1px solid var(--bs)}
+.itin-row:last-child{border-bottom:none}
+.itin-left{flex-shrink:0;width:90px;display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.itin-day{font-family:"Cinzel",serif;font-size:.72rem;letter-spacing:.15em;color:var(--gold);text-align:center;background:var(--gp);padding:5px 8px;}
+.itin-connector{width:1px;flex:1;background:var(--bs);margin-top:8px;min-height:20px}
+.itin-right{padding-left:24px;flex:1}
+.itin-title{font-family:"Cormorant Garamond",serif;font-size:1.2rem;color:var(--dt);margin-bottom:6px}
+.itin-desc{font-size:.86rem;line-height:1.82;color:var(--mt)}
+
+/* INCLUDES/EXCLUDES */
+.ie-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:8px}
+.ie-col h3{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--dt);margin-bottom:16px}
+.ie-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ie-col li{font-size:.86rem;color:var(--mt);display:flex;align-items:flex-start;gap:10px;line-height:1.6}
+.tick{color:#2e7d32;font-weight:700;flex-shrink:0;margin-top:1px}
+.cross{color:#c62828;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* BOOK NOW SECTION */
+#book-form{background:var(--dt);padding:90px 0}
+#book-form .content-wrap{padding:0 60px}
+#book-form .h2{color:#fff}
+#book-form .h2 em{color:var(--gold)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
+.fg{position:relative;border-bottom:1.5px solid rgba(255,255,255,.2);padding-bottom:2px}
+.fg input,.fg textarea,.fg select{width:100%;background:transparent;border:none;outline:none;font-family:"DM Sans",sans-serif;font-size:.9rem;color:#fff;padding:18px 0 6px;line-height:1.5}
+.fg input::placeholder,.fg textarea::placeholder{color:transparent}
+.fg select{color:rgba(255,255,255,.6)}
+.fg select option{color:var(--dt);background:#fff}
+.fg label{position:absolute;top:18px;left:0;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);transition:all .28s;pointer-events:none}
+.fg input:focus,.fg textarea:focus{border-bottom-color:var(--gold)}
+.fg input:focus~label,.fg input:not(:placeholder-shown)~label,.fg textarea:focus~label,.fg textarea:not(:placeholder-shown)~label{top:2px;font-size:.56rem;color:var(--gold)}
+.fg textarea{resize:vertical;min-height:100px}
+.fg-full{grid-column:1/-1}
+.form-submit{margin-top:8px;grid-column:1/-1;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.sbtn{background:var(--gold);color:#fff;border:none;font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:15px 42px;cursor:pointer;transition:background .3s}
+.sbtn:hover{background:var(--gl)}
+.wa-book{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:15px 28px;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;transition:background .3s}
+.wa-book:hover{background:#1dbb5a}
+.form-note{font-size:.75rem;color:rgba(255,255,255,.35);margin-top:8px;grid-column:1/-1}
+
+/* STICKY BOOK BTN */
+.sticky-book{position:fixed;bottom:28px;right:28px;z-index:500;background:var(--gold);color:#fff;font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:14px 28px;text-decoration:none;box-shadow:0 8px 32px rgba(184,147,74,.4);transition:all .3s;animation:bobble 2.5s ease-in-out infinite}
+.sticky-book:hover{background:var(--gl);transform:translateY(-2px)}
+@keyframes bobble{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.rv.in{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .tour-hero-content{padding:0 20px 40px}
+  .content-wrap{padding:0 20px}
+  .sec-alt .content-wrap{padding:60px 20px}
+  .sec{padding:60px 0}
+  #book-form .content-wrap{padding:0 20px}
+  .highlights-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .ie-grid,.form-grid{grid-template-columns:1fr}
+  .fg-full{grid-column:1}
+  .form-submit{grid-column:1}
+  .tour-meta{gap:16px}
+  .tour-price-pill{margin-left:0}
+}
+</style>
+</head>
+<body class="locked">
+
+<div class="cur-dot" id="dot"></div>
+<div class="cur-ring" id="ring"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-bar"></div>
+  <div class="isl" id="isl0"><span class="isl-txt" id="it0">INTO THE</span></div>
+<div class="isl" id="isl1"><span class="isl-txt" id="it1">HIMALAYAS</span></div>
+<div class="isl" id="isl2"><span class="isl-txt" id="it2">MANALI</span></div>
+
+  <span class="i-enter" id="ient">Opening experience...</span>
+  <div class="i-prog" id="iprg"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="back-btn"><span class="back-arrow">&#8592;</span> Back to Home</a>
+  <a href="index.html" class="logo">LAACHI<span> TOUR &amp; TRAVELS</span></a>
+  <a href="#book-form" class="nbk">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<div class="tour-hero">
+  <div class="tour-hero-bg" id="heroBg"></div>
+  <div class="tour-hero-veil"></div>
+  <div class="tour-hero-content">
+    <span class="tour-badge">Adventure</span>
+    <h1>Manali <em>Adventure</em></h1>
+    <p class="tour-tagline">Where the Mountains Call Your Name</p>
+    <div class="tour-meta">
+      <div class="tour-meta-item"><span class="tour-meta-icon">&#128197;</span> 6 Days</div>
+      <div class="tour-meta-item"><span class="tour-meta-icon">&#128506;</span> Himachal Pradesh, India</div>
+      <div class="tour-meta-item"><span class="tour-meta-icon">&#128101;</span> Group &amp; Private Available</div>
+      <div class="tour-price-pill"><small>Starting From</small>₹18,000 <small style="display:inline;font-size:.65rem">per person</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section class="sec">
+  <div class="content-wrap">
+    <div class="rv">
+      <span class="lbl">Tour Overview</span>
+      <h2 class="h2">About This <em>Journey</em></h2>
+      <div class="divider"></div>
+      <p class="overview-text">Manali is the crown jewel of Himachal Pradesh — a mountain paradise where snow-capped peaks meet cedar forests, and adrenaline adventures await at every turn. Whether you're seeking the thrill of river rafting in the Beas, the magic of crossing Rohtang Pass into the Lahaul Valley, or the spiritual calm of the ancient Hadimba Temple, Manali promises memories that last a lifetime. This 6-day adventure package is perfect for couples, families, and solo thrill-seekers alike.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="sec sec-alt">
+  <div class="content-wrap">
+    <div class="rv">
+      <span class="lbl">Why Choose This Tour</span>
+      <h2 class="h2">Tour <em>Highlights</em></h2>
+      <div class="divider"></div>
+    </div>
+    <ul class="highlights-grid rv" style="transition-delay:.1s">
+      <li>Rohtang Pass snow activities (snow scooter, skiing, snowball fights)</li><li>White water river rafting on the Beas River</li><li>Ancient Hadimba Devi Temple amidst cedar forest</li><li>Solang Valley — zip-lining, paragliding & snow activities</li><li>Explore Kullu Valley and the famous Kullu Shawl market</li><li>Naggar Castle & Roerich Art Gallery visit</li><li>Cosy bonfire evenings with Himachali cuisine</li><li>Mall Road shopping — woolens, dry fruits, local crafts</li>
+    </ul>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec">
+  <div class="content-wrap">
+    <div class="rv">
+      <span class="lbl">Visual Journey</span>
+      <h2 class="h2">Photo <em>Gallery</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-grid rv" style="transition-delay:.1s">
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1601919051950-bb9f3ffb3fee?w=800&auto=format&fit=crop&q=75" alt="Manali Adventure" loading="lazy"/></div><div class="gal-item"><img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&auto=format&fit=crop&q=75" alt="Manali Adventure" loading="lazy"/></div><div class="gal-item"><img src="https://images.unsplash.com/photo-1585016495481-91613a3b1aec?w=800&auto=format&fit=crop&q=75" alt="Manali Adventure" loading="lazy"/></div><div class="gal-item"><img src="https://images.unsplash.com/photo-1469521669194-babb45599def?w=800&auto=format&fit=crop&q=75" alt="Manali Adventure" loading="lazy"/></div>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section class="sec sec-alt">
+  <div class="content-wrap">
+    <div class="rv">
+      <span class="lbl">Day by Day</span>
+      <h2 class="h2">Detailed <em>Itinerary</em></h2>
+      <div class="divider"></div>
+    </div>
+    
+        <div class="itin-row rv">
+          <div class="itin-left">
+            <div class="itin-day">Day 1</div>
+            <div class="itin-connector"></div>
+          </div>
+          <div class="itin-right">
+            <h4 class="itin-title">Arrival in Manali</h4>
+            <p class="itin-desc">Arrive at Manali (by road from Delhi — overnight Volvo, or fly to Bhuntar). Hotel check-in. Evening stroll on Mall Road. Welcome dinner with a Himachali thali.</p>
+          </div>
+        </div>
+        <div class="itin-row rv">
+          <div class="itin-left">
+            <div class="itin-day">Day 2</div>
+            <div class="itin-connector"></div>
+          </div>
+          <div class="itin-right">
+            <h4 class="itin-title">Rohtang Pass</h4>
+            <p class="itin-desc">Early morning drive to Rohtang Pass (51 km). Snow activities — snow scooter, skiing, snow fight. Stunning views of the Lahaul & Spiti valleys. Back by evening. Rest & bonfire.</p>
+          </div>
+        </div>
+        <div class="itin-row rv">
+          <div class="itin-left">
+            <div class="itin-day">Day 3</div>
+            <div class="itin-connector"></div>
+          </div>
+          <div class="itin-right">
+            <h4 class="itin-title">Solang Valley & Adventure Sports</h4>
+            <p class="itin-desc">Morning drive to Solang Valley. Paragliding, zip-lining and rope activities. Afternoon: river rafting on the Beas (Grade II-III rapids). Evening Atal Tunnel visit.</p>
+          </div>
+        </div>
+        <div class="itin-row rv">
+          <div class="itin-left">
+            <div class="itin-day">Day 4</div>
+            <div class="itin-connector"></div>
+          </div>
+          <div class="itin-right">
+            <h4 class="itin-title">Local Manali Sightseeing</h4>
+            <p class="itin-desc">Hadimba Devi Temple (1553 AD) inside cedar forest. Manu Temple, Vashisht hot springs & temple. Club House. Tibetan Monastery. Afternoon: Van Vihar National Park walk.</p>
+          </div>
+        </div>
+        <div class="itin-row rv">
+          <div class="itin-left">
+            <div class="itin-day">Day 5</div>
+            <div class="itin-connector"></div>
+          </div>
+          <div class="itin-right">
+            <h4 class="itin-title">Kullu Valley & Market</h4>
+            <p class="itin-desc">Drive down to Kullu (40 km). Raghunath Temple. Visit to Shawl weaving centres — watch artisans at work and shop. Kullu Maidan. Drive back to Manali. Farewell dinner.</p>
+          </div>
+        </div>
+        <div class="itin-row rv">
+          <div class="itin-left">
+            <div class="itin-day">Day 6</div>
+            <div class="itin-connector"></div>
+          </div>
+          <div class="itin-right">
+            <h4 class="itin-title">Departure</h4>
+            <p class="itin-desc">Morning leisure walk along the Beas River. Check-out and departure. Drive to Bhuntar airport or board Volvo bus to Delhi.</p>
+          </div>
+        </div>
+  </div>
+</section>
+
+<!-- INCLUDES / EXCLUDES -->
+<section class="sec">
+  <div class="content-wrap">
+    <div class="rv">
+      <span class="lbl">Package Details</span>
+      <h2 class="h2">What's <em>Included</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="ie-grid rv" style="transition-delay:.1s">
+      <div class="ie-col">
+        <h3>&#10003; Included</h3>
+        <ul><li><span class="tick">&#10003;</span>5 nights hotel in Manali</li><li><span class="tick">&#10003;</span>Daily breakfast & dinner</li><li><span class="tick">&#10003;</span>Rohtang Pass day trip</li><li><span class="tick">&#10003;</span>Solang Valley visit</li><li><span class="tick">&#10003;</span>River rafting (1 session)</li><li><span class="tick">&#10003;</span>All local transfers</li><li><span class="tick">&#10003;</span>Tour guide</li></ul>
+      </div>
+      <div class="ie-col">
+        <h3>&#10007; Not Included</h3>
+        <ul><li><span class="cross">&#10007;</span>Delhi–Manali transport (Volvo/flight)</li><li><span class="cross">&#10007;</span>Snow activity charges at Rohtang</li><li><span class="cross">&#10007;</span>Paragliding & zip-line fees</li><li><span class="cross">&#10007;</span>Personal expenses</li><li><span class="cross">&#10007;</span>Travel insurance</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK NOW FORM -->
+<section id="book-form">
+  <div class="content-wrap">
+    <div class="rv">
+      <span class="lbl" style="color:var(--gl)">Reserve Your Spot</span>
+      <h2 class="h2"><em>Book</em> This Tour</h2>
+      <div class="divider"></div>
+      <p style="font-size:.9rem;color:rgba(255,255,255,.5);max-width:540px;line-height:1.8">Fill in your details below and our travel expert will contact you within 24 hours to confirm your booking and customise the itinerary to your needs.</p>
+    </div>
+    <div class="form-grid">
+      <div class="fg rv"><input type="text" id="fn" placeholder=" "/><label for="fn">Full Name</label></div>
+      <div class="fg rv" style="transition-delay:.05s"><input type="email" id="fe" placeholder=" "/><label for="fe">Email Address</label></div>
+      <div class="fg rv" style="transition-delay:.1s"><input type="tel" id="fp" placeholder=" "/><label for="fp">Phone / WhatsApp Number</label></div>
+      <div class="fg rv" style="transition-delay:.15s"><input type="text" id="fd" placeholder=" " value="Manali Adventure"/><label for="fd" style="top:2px;font-size:.56rem;color:var(--gold)">Selected Tour</label></div>
+      <div class="fg rv" style="transition-delay:.2s"><input type="text" id="ftr" placeholder=" "/><label for="ftr">Preferred Travel Date</label></div>
+      <div class="fg rv" style="transition-delay:.25s"><input type="number" id="fg2" placeholder=" " min="1"/><label for="fg2">Number of Travellers</label></div>
+      <div class="fg fg-full rv" style="transition-delay:.3s"><textarea id="fm" placeholder=" "></textarea><label for="fm">Special Requests / Questions</label></div>
+      <div class="form-submit rv" style="transition-delay:.35s">
+        <button class="sbtn" onclick="submitForm(this)">Confirm Booking &#8594;</button>
+        <a href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20book%20Manali%20Adventure" target="_blank" class="wa-book">&#128172; Book via WhatsApp</a>
+      </div>
+      <p class="form-note rv">&#9679; We respond within 24 hours &nbsp;&#9679; No payment required to enquire &nbsp;&#9679; 100% customisable itinerary</p>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY BOOK BUTTON -->
+<a href="#book-form" class="sticky-book">Book This Tour &#8594;</a>
+
+<script>
+// CURSOR
+(function(){
+  var dot=document.getElementById('dot'), ring=document.getElementById('ring');
+  var mx=-200,my=-200,rx=-200,ry=-200;
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;},{passive:true});
+  (function loop(){
+    dot.style.transform='translate3d('+(mx-4)+'px,'+(my-4)+'px,0)';
+    rx+=(mx-rx)*.13; ry+=(my-ry)*.13;
+    ring.style.transform='translate3d('+(rx-16)+'px,'+(ry-16)+'px,0)';
+    requestAnimationFrame(loop);
+  })();
+})();
+
+// INTRO
+
+(function(){
+  var intro = document.getElementById('intro');
+  var prg   = document.getElementById('iprg');
+  function vis(id){ var el=document.getElementById(id); if(el) el.style.opacity='1'; }
+  function hid(id){ var el=document.getElementById(id); if(el) el.style.opacity='0'; }
+  function go(id) { var el=document.getElementById(id); if(el) el.classList.add('go'); }
+  function setP(p){ prg.style.width=p+'%'; }
+
+  var tl = [
+    [0,    function(){ setP(0); vis('isl0'); go('it0'); }],
+    [900,  function(){ setP(28); hid('isl0'); vis('isl1'); go('it1'); }],
+    [1700, function(){ setP(58); hid('isl1'); vis('isl2'); go('it2'); }],
+    [2400, function(){ setP(82); go('ient'); }],
+    [3000, function(){ setP(100); }],
+    [3350, function(){
+      intro.classList.add('out');
+      document.body.classList.remove('locked');
+      setTimeout(function(){ intro.style.display='none'; }, 900);
+    }],
+  ];
+  tl.forEach(function(item){ setTimeout(item[1], item[0]); });
+})();
+
+// HERO PARALLAX
+(function(){
+  var bg=document.getElementById('heroBg'), sy=0;
+  window.addEventListener('scroll',function(){sy=window.scrollY;},{passive:true});
+  (function pl(){
+    bg.style.transform='scale(1.05) translateY('+(sy*.22)+'px)';
+    requestAnimationFrame(pl);
+  })();
+})();
+
+// SCROLL REVEAL
+(function(){
+  var els=document.querySelectorAll('.rv');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}  });
+  },{threshold:0.1,rootMargin:'0px 0px -20px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+
+// FORM SUBMIT
+function submitForm(btn){
+  var name=document.getElementById('fn').value;
+  var phone=document.getElementById('fp').value;
+  if(!name||!phone){alert('Please fill in your name and phone number.');return;}
+  btn.textContent='Booking Confirmed \u2713';
+  btn.style.background='#2e7d32';
+  btn.disabled=true;
+  // Show success message
+  var note=btn.closest('.form-submit').nextElementSibling;
+  if(note){note.textContent='\u2714 Thank you '+name+'! Our team will call you at '+phone+' within 24 hours.';note.style.color='var(--gl)';note.style.fontSize='.85rem';}
+}
+</script>
+</body>
+</html>
